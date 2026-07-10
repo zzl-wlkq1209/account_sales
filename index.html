@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>&#30005;&#23376;&#21333;&#25454;</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="editor" aria-label="receipt editor">
+      <div class="title-row">
+        <div>
+          <h1>&#30005;&#23376;&#21333;&#25454;</h1>
+          <p>&#22635;&#20889;&#38144;&#21806;&#20869;&#23481;&#65292;&#21491;&#20391;&#20250;&#23454;&#26102;&#29983;&#25104;&#21333;&#25454;&#12290;</p>
+        </div>
+        <button class="ghost-button" id="clearButton" type="button">&#28165;&#31354;</button>
+      </div>
+
+      <form id="receiptForm">
+        <label>
+          &#23458;&#25143;&#22995;&#21517;
+          <input id="customerInput" type="text" placeholder="&#20363;&#22914;&#65306;&#24352;&#32769;&#26495;" autocomplete="off">
+        </label>
+
+        <section class="items-editor" aria-label="sale items">
+          <div class="section-title">
+            <strong>&#21830;&#21697;&#26126;&#32454;</strong>
+            <button class="small-button" id="addItemButton" type="button">&#28155;&#21152;&#21830;&#21697;</button>
+          </div>
+
+          <div class="items-list" id="itemsList"></div>
+        </section>
+
+        <label>
+          &#20248;&#24800;&#37329;&#39069;&#65288;&#20803;&#65289;
+          <input id="discountInput" type="number" placeholder="0" min="0" step="0.01">
+        </label>
+
+        <label>
+          &#22791;&#27880;
+          <textarea id="noteInput" rows="4" placeholder="&#20363;&#22914;&#65306;&#24050;&#25910;&#27454; / &#27424;&#27454; / &#36865;&#36135;&#19978;&#38376;"></textarea>
+        </label>
+      </form>
+
+      <div class="summary-bar">
+        <div>
+          <span>&#21830;&#21697;&#23567;&#35745;</span>
+          <strong id="subtotalText">&yen; 0</strong>
+        </div>
+        <div>
+          <span>&#20248;&#24800;&#37329;&#39069;</span>
+          <strong id="discountText">&yen; 0</strong>
+        </div>
+        <div class="summary-total">
+          <span>&#24212;&#25910;&#24635;&#39069;</span>
+          <strong id="totalText">&yen; 0</strong>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="saveProductsButton" type="button">&#20445;&#23384; / &#26356;&#26032;&#21830;&#21697;&#21333;&#20215;</button>
+        <button id="printButton" type="button">&#25171;&#21360; / &#20445;&#23384; PDF</button>
+        <button id="copyButton" class="secondary-button" type="button">&#22797;&#21046;&#21333;&#25454;&#25991;&#23383;</button>
+      </div>
+    </section>
+
+    <section class="preview-panel" aria-label="receipt preview">
+      <article class="receipt" id="receiptPreview">
+        <header class="receipt-header">
+          <div>
+            <h2>&#33655;&#35199;&#26426;&#30005;&#38144;&#21806;&#21333;&#25454;</h2>
+            <p id="receiptNo">&#21333;&#25454;&#32534;&#21495;&#65306;--</p>
+          </div>
+          <span id="receiptDate">--</span>
+        </header>
+
+        <div class="receipt-line"></div>
+
+        <dl class="receipt-list">
+          <div>
+            <dt>&#23458;&#25143;</dt>
+            <dd id="customerPreview">&#24453;&#22635;&#20889;</dd>
+          </div>
+          <div>
+            <dt>&#32463;&#25163;&#20154;</dt>
+            <dd>&#21608;&#27827;&#27700;</dd>
+          </div>
+          <div>
+            <dt>&#32852;&#31995;&#30005;&#35805;</dt>
+            <dd>13959639180</dd>
+          </div>
+        </dl>
+
+        <section class="receipt-items">
+          <h3>&#21830;&#21697;&#26126;&#32454;</h3>
+          <div class="receipt-items-head">
+            <span>&#21830;&#21697;</span>
+            <span>&#25968;&#37327;</span>
+            <span>&#21333;&#20215;</span>
+            <span>&#37329;&#39069;</span>
+          </div>
+          <div id="receiptItems"></div>
+        </section>
+
+        <div class="receipt-money">
+          <div>
+            <span>&#21830;&#21697;&#23567;&#35745;</span>
+            <strong id="subtotalPreview">&yen; 0</strong>
+          </div>
+          <div>
+            <span>&#20248;&#24800;&#37329;&#39069;</span>
+            <strong id="discountPreview">-&yen; 0</strong>
+          </div>
+          <div class="receipt-total">
+            <span>&#24212;&#25910;&#24635;&#39069;</span>
+            <strong id="totalPreview">&yen; 0</strong>
+          </div>
+        </div>
+
+        <section class="receipt-note">
+          <h3>&#22791;&#27880;</h3>
+          <p id="notePreview">&#26080;</p>
+        </section>
+
+        <footer>
+          &#35831;&#26680;&#23545;&#21830;&#21697;&#12289;&#37329;&#39069;&#19982;&#20184;&#27454;&#29366;&#24577;&#12290;
+        </footer>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
